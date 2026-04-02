@@ -1,0 +1,149 @@
+.product-detail-page { padding: 1.5rem 0 3rem; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  transition: color 0.15s;
+}
+.back-link:hover { color: var(--primary); }
+
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 2.5rem;
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.product-detail-img { width: 100%; height: 320px; object-fit: cover; border-radius: 10px; }
+.product-detail-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+
+.product-detail-category { margin-bottom: 0.5rem; }
+.product-detail-name { font-size: 1.5rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.5rem; }
+.product-detail-rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.product-detail-price { margin-bottom: 1rem; }
+.product-detail-price-main { font-size: 2rem; font-weight: 800; color: var(--primary); }
+
+.product-specs {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-row span { color: var(--text-muted); }
+
+.product-detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.product-detail-actions .btn { flex: 1; justify-content: center; }
+.product-detail-actions .saved { background: var(--primary); color: white; border-color: var(--primary); }
+
+.product-detail-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.product-supplier-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background: var(--bg);
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+.supplier-logo { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.supplier-link { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
+.supplier-link:hover { text-decoration: underline; }
+.product-supplier-box .btn { margin-left: auto; }
+
+/* Mini Calculator */
+.mini-calc {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+.mini-calc h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem; }
+.mini-calc > .text-sm { margin-bottom: 1.5rem; }
+
+.mini-calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.mini-calc-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.mini-calc-inputs input,
+.mini-calc-inputs select {
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+  outline: none;
+}
+.mini-calc-inputs input:focus,
+.mini-calc-inputs select:focus { border-color: var(--primary); }
+
+.calc-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.calc-card {
+  padding: 1rem;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.calc-card.highlight { background: #fff7e6; border-color: var(--accent); }
+.calc-card.green { background: #e8f5ef; border-color: var(--primary); }
+.calc-card-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.25rem; }
+.calc-card-value { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+.calc-card.highlight .calc-card-value { color: #92400e; }
+.calc-card.green .calc-card-value { color: var(--primary); }
+
+.calc-breakdown h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; }
+.calc-breakdown table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.calc-breakdown td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); }
+.calc-breakdown td:last-child { text-align: right; font-weight: 500; }
+.calc-breakdown .subtotal td { background: #f9fafb; font-weight: 600; }
+.calc-breakdown .total td { background: var(--primary); color: white; font-weight: 700; font-size: 0.95rem; }
+
+.calc-disclaimer {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .product-detail-layout { grid-template-columns: 1fr; }
+  .mini-calc-inputs { grid-template-columns: repeat(2, 1fr); }
+  .calc-summary-cards { grid-template-columns: 1fr; }
+}

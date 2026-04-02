@@ -1,0 +1,20 @@
+.saved-page { padding: 1.5rem 0 3rem; }
+
+.saved-header { margin-bottom: 1.5rem; }
+.saved-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.empty-saved {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.empty-saved-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-saved h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
