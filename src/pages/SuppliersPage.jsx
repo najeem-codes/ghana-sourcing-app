@@ -1,3 +1,9 @@
+/**
+ * SuppliersPage.jsx
+ * Searchable and filterable directory of all suppliers (route: /suppliers).
+ * Supports filtering by name/city text search, product category, and country.
+ * Results are sorted by rating descending and memoised for performance.
+ */
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { SearchIcon, StarIcon, ExternalLinkIcon } from 'lucide-react';

@@ -1,3 +1,13 @@
+/**
+ * AddToPipelineModal.jsx
+ * Modal dialog for adding a product to the sourcing pipeline.
+ * Lets the user choose the starting pipeline stage, set an initial quantity
+ * (defaults to the product's MOQ), and optionally add notes before saving.
+ * Clicking the overlay or Cancel button closes the modal without saving.
+ *
+ * @prop {object}   product  - The product being added (needs id, name, moq)
+ * @prop {Function} onClose  - Callback to close the modal
+ */
 import { useState } from 'react';
 import { XIcon } from 'lucide-react';
 import { usePipeline, PIPELINE_STAGES } from '../context/PipelineContext';

@@ -1,3 +1,10 @@
+/**
+ * SavedPage.jsx
+ * Displays all products the user has bookmarked (route: /saved).
+ * Reads saved product IDs from SavedContext and cross-references them
+ * against the products dataset to render the full product cards.
+ * Shows an empty state with a call-to-action when nothing is saved.
+ */
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookmarkIcon } from 'lucide-react';

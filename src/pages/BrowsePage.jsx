@@ -1,3 +1,18 @@
+/**
+ * BrowsePage.jsx
+ * Full product catalogue with filtering and sorting. All active filters are
+ * stored as URL search params so results are shareable and back-navigable.
+ *
+ * Supported filters/sorts (all via URL params):
+ *  - q          : free-text search against name, description, category
+ *  - category   : product category id (matches data/categories.js)
+ *  - sort       : 'default' | 'trending' | 'rating' | 'price-asc' | 'price-desc'
+ *  - origin     : ISO country code e.g. 'CN'
+ *  - shipping   : 'sea' | 'air'
+ *  - priceMax   : local state slider (not in URL) — max unit price in USD
+ *
+ * Results are memoised and only recomputed when any filter value changes.
+ */
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontalIcon, SearchIcon } from 'lucide-react';
@@ -19,6 +34,10 @@ export default function BrowsePage() {
   const shippingParam = searchParams.get('shipping') || '';
   const [priceMax, setPriceMax] = useState(500);
 
+  /**
+   * Updates a single URL search param, or removes it if value is falsy.
+   * Preserves all other existing params.
+   */
   const setParam = (key, value) => {
     const next = new URLSearchParams(searchParams);
     if (value) next.set(key, value); else next.delete(key);

@@ -1,3 +1,11 @@
+/**
+ * ProductDetailPage.jsx
+ * Full detail view for a single product (route: /products/:id).
+ * Shows product image, badges, specs (MOQ, origin, lead time, weight, shipping),
+ * linked supplier info with a WhatsApp contact button, and an inline landed-cost
+ * mini-calculator so users can estimate profitability without leaving the page.
+ * Renders a 404 message if the product id is not found in the data.
+ */
 import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
 import { BookmarkIcon, PlusCircleIcon, ArrowLeftIcon, ExternalLinkIcon } from 'lucide-react';

@@ -1,5 +1,29 @@
+/**
+ * calculator.js
+ * Core business logic for estimating the total landed cost of importing
+ * a product into Ghana. Applies Ghana Customs duty rates, VAT, NHIL,
+ * GETFUND, ECOWAS levy, and AU levy to the CIF value, then derives a
+ * suggested retail price from the target gross margin.
+ *
+ * All rates are estimates based on the ECOWAS Common External Tariff (CET).
+ * Always verify final figures with a licensed Ghana customs broker (CEPS).
+ */
 import { dutyRates, DEFAULT_EXCHANGE_RATE } from '../data/dutyRates';
 
+/**
+ * Calculates the full landed cost breakdown for an imported product.
+ *
+ * @param {object} params
+ * @param {number} params.unitPriceUSD       - Supplier price per unit in USD
+ * @param {number} params.quantity           - Number of units ordered
+ * @param {number} params.weightKgPerUnit    - Weight of one unit in kilograms
+ * @param {'sea'|'air'} params.shippingMethod - Freight method (affects shipping cost)
+ * @param {string} params.category           - Product category key (must match dutyRates)
+ * @param {number} [params.exchangeRate]     - GHS per 1 USD (default: DEFAULT_EXCHANGE_RATE)
+ * @param {number} [params.targetMargin]     - Desired gross margin as a decimal e.g. 0.40
+ * @param {number} [params.insuranceRate]    - Cargo insurance rate as a decimal (default: 0.005)
+ * @returns {object} Full breakdown including USD costs, GHS taxes, per-unit cost, and suggested retail
+ */
 export function calculateLandedCost({
   unitPriceUSD,
   quantity,
@@ -95,6 +119,7 @@ export function calculateLandedCost({
   };
 }
 
+/** Rounds a number to 2 decimal places to avoid floating-point noise in currency math. */
 function round(n) {
   return Math.round(n * 100) / 100;
 }

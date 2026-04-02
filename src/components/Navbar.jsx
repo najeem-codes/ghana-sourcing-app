@@ -1,3 +1,10 @@
+/**
+ * Navbar.jsx
+ * Persistent top navigation bar rendered on every page.
+ * Includes the GhanaSource logo, a quick-search form that navigates to /browse,
+ * nav links for Browse / Suppliers / Calculator, and icon links for the Pipeline
+ * and Saved pages with live badge counts pulled from context.
+ */
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { BookmarkIcon, PackageIcon, SearchIcon, TruckIcon, CalculatorIcon } from 'lucide-react';
 import { useSaved } from '../context/SavedContext';

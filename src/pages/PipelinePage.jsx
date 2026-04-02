@@ -1,3 +1,12 @@
+/**
+ * PipelinePage.jsx
+ * Kanban-style sourcing pipeline board (route: /pipeline).
+ * Renders a column for each PIPELINE_STAGE (Researching → Sampling →
+ * Negotiating → Ordered → Shipped → Arrived). Users can move items
+ * forward/backward between stages or delete them. Pipeline items link
+ * back to their product detail pages. Shows an empty state with a
+ * browse CTA when no items exist.
+ */
 import { Link } from 'react-router-dom';
 import { PackageIcon, Trash2Icon, ArrowRightIcon, ArrowLeftIcon } from 'lucide-react';
 import { usePipeline, PIPELINE_STAGES } from '../context/PipelineContext';
@@ -8,10 +17,13 @@ import './PipelinePage.css';
 export default function PipelinePage() {
   const { items, moveStage, removeItem } = usePipeline();
 
+  /** Looks up the full product object for a pipeline item by its productId. */
   const getProduct = (productId) => products.find((p) => p.id === productId);
 
+  /** Returns all pipeline items currently in a given stage. */
   const stageItems = (stageId) => items.filter((i) => i.stage === stageId);
 
+  /** Returns the numeric index of a stage in PIPELINE_STAGES (used for prev/next navigation). */
   const stageIndex = (stageId) => PIPELINE_STAGES.findIndex((s) => s.id === stageId);
 
   return (

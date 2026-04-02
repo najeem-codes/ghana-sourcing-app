@@ -1,3 +1,15 @@
+/**
+ * ProductCard.jsx
+ * Reusable card component shown in product grids (Browse, Home, Saved, Supplier detail).
+ *
+ * Displays the product image, trending/featured badge, origin country, star rating,
+ * product name, linked supplier name, unit price with MOQ, and action buttons for
+ * adding to the sourcing pipeline or toggling the saved/bookmark state.
+ *
+ * @prop {object}   product          - Product data object from data/products.js
+ * @prop {Function} onAddToPipeline  - Callback called with the product when "Add to Pipeline" is clicked;
+ *                                     the parent is responsible for opening the modal
+ */
 import { Link } from 'react-router-dom';
 import { BookmarkIcon, PlusCircleIcon } from 'lucide-react';
 import { useSaved } from '../context/SavedContext';

@@ -1,3 +1,9 @@
+/**
+ * App.jsx
+ * Root component. Sets up global context providers (SavedContext, PipelineContext),
+ * the persistent Navbar, and all client-side routes. Also renders a shared footer
+ * with the customs disclaimer shown on every page.
+ */
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { SavedProvider } from './context/SavedContext';
 import { PipelineProvider } from './context/PipelineContext';

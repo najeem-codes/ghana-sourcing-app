@@ -1,3 +1,11 @@
+/**
+ * SupplierDetailPage.jsx
+ * Full profile for a single supplier (route: /suppliers/:id).
+ * Shows verification badges, contact stats (response rate/time, min order),
+ * category tags, WhatsApp and email contact buttons, and a grid of all
+ * products listed under this supplier. Renders a 404 message if the
+ * supplier id is not found in the data.
+ */
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeftIcon, ExternalLinkIcon, PhoneIcon, MailIcon } from 'lucide-react';
 import { suppliers } from '../data/suppliers';

@@ -1,3 +1,15 @@
+/**
+ * HomePage.jsx
+ * Landing page for GhanaSource. Contains:
+ *  - Hero section with a search bar that redirects to /browse
+ *  - Feature highlight cards linking to the main sections of the app
+ *  - Category chips for quick-filtered browsing
+ *  - Trending products grid (up to 6 items flagged isTrending)
+ *  - Featured picks grid (up to 4 items flagged isFeatured)
+ *  - CTA banner driving users to the cost calculator
+ * The AddToPipelineModal is conditionally rendered when the user clicks
+ * "Add to Pipeline" on any product card.
+ */
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { SearchIcon, TrendingUpIcon, PackageIcon, CalculatorIcon } from 'lucide-react';

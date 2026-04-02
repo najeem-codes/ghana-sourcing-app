@@ -1,3 +1,12 @@
+/**
+ * CalculatorPage.jsx
+ * Standalone Ghana Import Cost Calculator (route: /calculator).
+ * Takes user inputs (unit price, quantity, weight, category, shipping method,
+ * exchange rate, target margin) and calls calculateLandedCost() to produce a
+ * live breakdown of all Ghana import taxes and levies, the total landed cost,
+ * cost per unit in GHS, and a suggested retail price at the chosen margin.
+ * Results update in real time as inputs change — no submit button needed.
+ */
 import { useState } from 'react';
 import { categories } from '../data/categories';
 import { DEFAULT_EXCHANGE_RATE } from '../data/dutyRates';
